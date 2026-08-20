@@ -23,17 +23,22 @@
         <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all"/>
         <PackageReference Include="BepInEx.Core" Version="5.*"/>
         <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*"/>
-        <PackageReference Include="HarmonyX" Version="2.16.1" />
+        <PackageReference Include="HarmonyX" Version="[2.9.0]"/>
         <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" IncludeAssets="compile"/>
     </ItemGroup>
 
     <Target Name="CheckGameAssembly" BeforeTargets="BeforeBuild">
         <Error Condition="!Exists('$(GameRefPath)/Assembly-CSharp.dll')"
                Text="Assembly-CSharp.dll not found in '$(GameRefPath)'."/>
+        <Error Condition="!Exists('$(GameRefPath)/Rewired_Core.dll')"
+               Text="Rewired_Core.dll not found in '$(GameRefPath)'."/>
     </Target>
 
     <ItemGroup>
-        <Reference Include="$(GameRefPath)/Assembly-CSharp*.dll">
+        <Reference Include="$(GameRefPath)/Assembly-CSharp.dll">
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="$(GameRefPath)/Rewired_Core.dll">
             <Private>false</Private>
         </Reference>
     </ItemGroup>
